@@ -1,0 +1,42 @@
+### Health
+GET http://localhost:3000/health
+
+### List products
+GET http://localhost:3000/products
+
+### Add item to cart 1
+POST http://localhost:3000/carts/1/items
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### List items in cart 1
+GET http://localhost:3000/carts/1/items
+
+### Update cart item quantity (itemId = 1)
+PUT http://localhost:3000/carts/1/items/1
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+### Delete cart item
+DELETE http://localhost:3000/carts/1/items/1
+
+### Checkout (create order from cart 1)
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "cartId": 1
+}
+
+### List orders
+GET http://localhost:3000/orders
+
+### Get single order 
+GET http://localhost:3000/orders/1
